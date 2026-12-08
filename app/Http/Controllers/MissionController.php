@@ -74,6 +74,7 @@ class MissionController extends Controller
     
 
     public function saveBill(Request $request) {        
+        $warnings = [];
         for ($i = 1; $i <= 2; $i++) {
             $customers = Customer::whereHas('missions')
                 ->with('missions')
@@ -110,11 +111,13 @@ class MissionController extends Controller
                     $bill->number = $bill->number();
                     $id = $bill->id;
                     $bill->save();  
-                    $bill->savePDF();
+                    if ($warning = $bill->saveEInvoiceOrPdf()) {
+                        $warnings[] = $warning;
+                    }
                 }
             }
         }
-        return redirect('/menu_invoice');
+        return redirect('/menu_invoice')->with('einvoice_warnings', $warnings);
     }
 
     public function showBill($id) {

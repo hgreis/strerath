@@ -21,12 +21,13 @@ class BillController extends Controller
     }
 
     public function printPDF($id) {
-    	$bill = Bill::find($id);
-    	$bill->priceNet = Mission::where('bill_id', $id)->sum('preisKunde');
-    	$bill->priceGross = $bill->priceNet * $bill->taxes/100;
-    	$bill->save();
-    	$bill->savePDF();
-    	return 'Es wurde eine neue PDF erzeugt';
+    	$bill = Bill::findOrFail($id);
+    	// saveEInvoice() berechnet priceNet/priceGross selbst und speichert sie.
+    	if ($warning = $bill->saveEInvoiceOrPdf()) {
+    		// Pflichtangaben fehlen: PDF wurde trotzdem erzeugt
+    		return $warning;
+    	}
+    	return 'Es wurde eine neue E-Rechnung erzeugt (ZUGFeRD-PDF und XRechnung-XML).';
     }
 
     public function createBill1() {

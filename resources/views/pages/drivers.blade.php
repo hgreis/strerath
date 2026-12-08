@@ -15,9 +15,13 @@
 					<input type="text" name="phone" class="form-control" value="{{ $drivers->driver->phone }}">
 				</div>
 				<div class="form-group">
-					<label>Steuer-Nummer:</label>
+					<label>Steuer-Nummer / USt-ID:</label>
 					<input type="text" name="steuernr" class="form-control" value="{{ $drivers->driver->steuernr }}">
 				</div>				
+				<div class="form-group">
+					<label>IBAN:</label>
+					<input type="text" name="iban" class="form-control" value="{{ $drivers->driver->iban }}">
+				</div>
 				<div class="form-group">
 					<label>KFZ-Kennzeichen:</label>
 						<input type="text" 
@@ -45,6 +49,10 @@
 				<div class="form-group">
 					<label>Emailadresse:</label>
 					<input type="text" name="email" class="form-control" value="{{ $drivers->driver->email }}">
+				</div>
+				<div class="form-group">
+					<label>BIC:</label>
+					<input type="text" name="bic" class="form-control" value="{{ $drivers->driver->bic }}">
 				</div>
 				</td>
 		</tr>

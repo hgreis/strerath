@@ -38,17 +38,11 @@ class CreditController extends Controller
     			$summe = $summe + $mission->preisFahrer;
     		}
     	}
-    	$credit->priceNet = $summe;
-        if ($credit->taxes != 19) {
-            $credit->priceGross = $summe;
-        } else {
-            $credit->priceGross = $summe * 1.19;    
-        }
-    	$credit->save();
-        $credit->savePDF();
+    	// Summen berechnet saveEInvoiceOrPdf() centgenau und speichert sie
+    	$warning = $credit->saveEInvoiceOrPdf();
 
-        
-        return redirect('/credits/'.$request->company);
+        return redirect('/credits/'.$request->company)
+            ->with('einvoice_warnings', $warning ? [$warning] : []);
     }
 
     public function listForCredits($company) {
@@ -127,15 +121,8 @@ class CreditController extends Controller
         $credit = Credit::find($id);
         $credit->taxes = $taxes;
         $credit->save();
-        $missions = Mission::where('credit', $credit->number)->get();
-        $credit->priceNet = $missions->sum('preisFahrer');
-        if ($credit->taxes != 19) {
-            $credit->priceGross = $missions->sum('preisFahrer');
-        } else {
-            $credit->priceGross = $missions->sum('preisFahrer') * 1.19;    
-        }        
-        $credit->save();
-        $credit->savePDF();
-        return redirect('listCredits/1');    
+        $warning = $credit->saveEInvoiceOrPdf();
+        return redirect('listCredits/' . $credit->company)
+            ->with('einvoice_warnings', $warning ? [$warning] : []);
     }
 }

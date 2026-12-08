@@ -16,7 +16,7 @@ html {
 
  body {
  	padding-top: 60px;
-  background-color: blue !important;
+  background-color: #8B0000 !important;
   color: white !important;
  }
 
@@ -8694,3 +8694,150 @@ button.close {
   }
 }
 
+/* ------------------------------------------------------------------
+   Mobil (< 768px): nichts darf über den Bildschirmrand hinausragen.
+   Tabellen: js/mobile-tables.js macht Listen zu Karten (.table-cards)
+   und packt alle anderen in einen Wisch-Container (.table-scroll).
+   ------------------------------------------------------------------ */
+@media (max-width: 767px) {
+  /* feste Breiten aus Inline-Styles (z.B. width: 600px) auf Bildschirmbreite begrenzen */
+  .container [style*="width"] {
+    max-width: 100% !important;
+  }
+  .container [style*="min-width"] {
+    min-width: 0 !important;
+  }
+  /* nebeneinander schwebende Spalten (float + Breite) untereinander stellen */
+  .container [style*="float"][style*="width"] {
+    float: none !important;
+    width: 100% !important;
+  }
+  .container img,
+  .container input,
+  .container select,
+  .container textarea,
+  .container iframe,
+  .container canvas {
+    max-width: 100%;
+  }
+  .container {
+    overflow-wrap: anywhere;
+  }
+  .blackButton,
+  .brownButton,
+  .pinkButton,
+  .redButton,
+  .my1004,
+  .my1005,
+  .my1006 {
+    min-width: 0 !important;
+    max-width: 100%;
+  }
+
+  .container button.form-control,
+  .container a.form-control {
+    height: auto;
+    white-space: normal;
+  }
+  .redbox, .pinkbox, .greybox, .whitebox {
+    padding: 5px 8px;
+  }
+  .redbox h1, .pinkbox h1 {
+    font-size: 26px;
+  }
+
+  /* Tabellen ohne Kartenansicht: seitlich wischen statt Seite verbreitern */
+  .table-scroll {
+    width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin-bottom: 10px;
+  }
+  .table-scroll > table {
+    margin-bottom: 0;
+    overflow-wrap: normal;
+  }
+  .table-scroll td.tc-num,
+  .table-scroll th.tc-num {
+    white-space: nowrap;
+  }
+  .table-scroll,
+  .table-cards {
+    clear: both; /* nicht um schwebende Buttons darüber herumfließen */
+  }
+
+  /* Listen als Karten */
+  .table-cards,
+  .table-cards > tbody {
+    display: block;
+    width: 100% !important;
+  }
+  .table-cards tr.tc-head,
+  .table-cards tr.my1000 {
+    display: none;
+  }
+  .table-cards > tbody > tr {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 8px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    border-radius: 6px;
+  }
+  .table-cards > tbody > tr > td,
+  .table-cards > tbody > tr > th {
+    display: block;
+    width: auto !important;
+    border: none !important;
+    padding: 0 !important;
+    text-align: left !important;
+    min-width: 0;
+  }
+  /* Zellen ohne Beschriftung (Nummer, Buttons) stehen oben nebeneinander */
+  .table-cards > tbody > tr > td:not([data-label]) {
+    order: -1;
+    flex: 0 1 auto;
+  }
+  .table-cards > tbody > tr > td[data-label] {
+    flex: 1 1 100%;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .table-cards > tbody > tr > td[data-label]::before {
+    content: attr(data-label);
+    color: #666;
+    flex-shrink: 0;
+  }
+  .table-cards > tbody > tr > td[data-label] > * {
+    text-align: right;
+  }
+  .table-cards > tbody > tr > td.tc-empty {
+    display: none;
+  }
+  .table-cards > tbody > tr > td.tc-cont {
+    order: 0;
+    flex: 1 1 100%;
+    text-align: right !important;
+  }
+  .table-cards td .form-control {
+    width: auto;
+    display: inline-block;
+  }
+
+  /* Rechnungsübersicht: Datum rechts neben der Nummer, Kunde fett darunter */
+  .table-cards td.tc-date {
+    margin-left: auto;
+    white-space: nowrap;
+  }
+  .table-cards td.tc-customer {
+    flex: 1 1 100%;
+    font-weight: bold;
+  }
+  .table-cards td.tc-open::after {
+    content: "offen";
+    color: #C10C0C;
+    font-weight: bold;
+  }
+}

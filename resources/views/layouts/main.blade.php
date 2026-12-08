@@ -7,7 +7,7 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-    <link href="{{ asset('/css/app.css') }}" rel="stylesheet">
+    <link href="{{ asset('/css/app.css') }}?v={{ filemtime(public_path('css/app.css')) }}" rel="stylesheet">
 </head>
  
 <body>
@@ -58,10 +58,21 @@
  
 <div class="container background">
  <br>
+@if (session('einvoice_warnings'))
+    <div class="redbox" style="width: 95%; clear: both; padding: 10px">
+        <h3>Hinweis E-Rechnung</h3>
+        <ul>
+            @foreach (session('einvoice_warnings') as $warning)
+                <li>{{ $warning }}</li>
+            @endforeach
+        </ul>
+        Bitte die fehlenden Daten (Kunde bzw. Fahrer) ergänzen und das Dokument neu erzeugen.
+    </div>
+@endif
     @yield('content')
  
 </div><!-- /.container -->
  
-<script src="/js/app.js"></script>
+<script src="{{ asset('/js/mobile-tables.js') }}?v={{ filemtime(public_path('js/mobile-tables.js')) }}"></script>
 </body>
 </html>
